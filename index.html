@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورتي - حاسبة الدورة الشهرية البسيطة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #a5a1ff;
+            --accent-color: #ff6584;
+            --light-color: #f8f7ff;
+            --dark-color: #4a44a8;
+            --text-color: #333;
+            --success-color: #36b37e;
+            --warning-color: #ffab00;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .header-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+        
+        .app-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+        
+        .app-title h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .app-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .calculator-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Calculator Form */
+        .calculator-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .form-title i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+        
+        .input-with-icon input {
+            padding-right: 45px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-full {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #8a85ff;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        @media (max-width: 480px) {
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+        
+        /* Results Container */
+        .results-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .next-period-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .next-period-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .next-period-date {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .cycle-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-card {
+            background-color: var(--light-color);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .info-card i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+        
+        .info-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .info-card p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .days-highlight {
+            margin-top: 1.5rem;
+        }
+        
+        .days-highlight h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .days-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .day-box {
+            flex: 1;
+            min-width: 60px;
+            padding: 12px 5px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .day-box.today {
+            border: 3px solid var(--dark-color);
+            transform: scale(1.05);
+        }
+        
+        .day-box.period {
+            background-color: #ffcccc;
+            color: #cc0000;
+        }
+        
+        .day-box.ovulation {
+            background-color: #ffccff;
+            color: #990099;
+        }
+        
+        .day-box.fertile-high {
+            background-color: #ffcccc;
+            color: #cc0000;
+        }
+        
+        .day-box.fertile-medium {
+            background-color: #fff0cc;
+            color: #cc6600;
+        }
+        
+        .day-box.fertile-low {
+            background-color: #e6ffe6;
+            color: #006600;
+        }
+        
+        /* Medical Warning */
+        .medical-warning {
+            background-color: #fff8e1;
+            border-right: 5px solid var(--warning-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .warning-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+            color: #b06d00;
+        }
+        
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0 1.5rem;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .calculator-form, .results-container {
+                padding: 1.5rem;
+            }
+            
+            .day-box {
+                min-width: 45px;
+                font-size: 0.9rem;
+                padding: 8px 3px;
+            }
+            
+            .cycle-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .app-title h1 {
+                font-size: 1.6rem;
+            }
+            
+            .calculator-form {
+                padding: 1.2rem;
+            }
+            
+            .next-period-card {
+                padding: 1.2rem;
+            }
+            
+            .next-period-date {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 10px 15px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+        }
+        
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-moon"></i>
+                <span>دورتي</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="header-btn" id="infoBtn">
+                    <i class="fas fa-info-circle"></i> معلومات
+                </button>
+                <button class="header-btn" id="resetAllBtn">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="app-title">
+                <h1>حاسبة الدورة الشهرية البسيطة</h1>
+                <p>أدخلي بيانات دورتك واحصلي على تنبؤات دقيقة للدورات القادمة</p>
+            </div>
+            
+            <!-- Calculator Form -->
+            <div class="calculator-wrapper">
+                <div class="calculator-form">
+                    <div class="form-title">
+                        <i class="fas fa-calculator"></i>
+                        <h2>أدخل بيانات دورتك</h2>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastPeriod">تاريخ أول يوم في آخر دورة</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="lastPeriod" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cycleLength">متوسط طول الدورة (أيام)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-arrows-alt-h"></i>
+                            <input type="number" id="cycleLength" class="form-control" min="20" max="45" value="28">
+                        </div>
+                        <div style="margin-top: 5px; font-size: 0.9rem; color: #666;">عادة ما تتراوح بين 21 و 35 يومًا</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="periodLength">مدة الحيض (أيام)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar-day"></i>
+                            <input type="number" id="periodLength" class="form-control" min="2" max="10" value="5">
+                        </div>
+                    </div>
+                    
+                    <div class="toggle-container">
+                        <div class="toggle-label">
+                            <i class="fas fa-baby"></i>
+                            <span>وضع تخطيط الحمل</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="pregnancyMode">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-full" id="calculateBtn">
+                            <i class="fas fa-calculator"></i> احسب دورتي
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Results Container -->
+                <div class="results-container" id="resultsContainer">
+                    <div class="results-header">
+                        <h2 style="color: var(--dark-color);">نتائج حساب دورتك</h2>
+                        <button class="btn-secondary" id="saveResults" style="padding: 8px 15px;">
+                            <i class="fas fa-download"></i> حفظ
+                        </button>
+                    </div>
+                    
+                    <div class="next-period-card">
+                        <h3>موعد الدورة القادمة المتوقع</h3>
+                        <div class="next-period-date" id="nextPeriodDate">--</div>
+                        <div id="daysUntilPeriod">--</div>
+                    </div>
+                    
+                    <div class="cycle-info">
+                        <div class="info-card">
+                            <i class="fas fa-venus"></i>
+                            <h4>يوم التبويض</h4>
+                            <p id="ovulationDate">--</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>مدة الدورة</h4>
+                            <p id="cycleDuration">-- يومًا</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <i class="fas fa-venus-mars"></i>
+                            <h4>نافذة الخصوبة</h4>
+                            <p id="fertilityWindow">--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="days-highlight">
+                        <h3>
+                            <i class="fas fa-chart-line"></i>
+                            الأيام القادمة في دورتك
+                        </h3>
+                        <div class="days-container" id="nextDays">
+                            <!-- سيتم ملء هذا القسم بالجافاسكريبت -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading Animation -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>جاري حساب دورتك...</p>
+                </div>
+            </div>
+            
+            <!-- Medical Warning -->
+            <div class="medical-warning">
+                <div class="warning-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>تنبيه طبي هام</h3>
+                </div>
+                <p>هذه الحسابات تقديرية بناءً على متوسطات طبية، ولا يمكن الاعتماد عليها كوسيلة منع حمل أو تشخيص طبي. الدورة الشهرية تختلف من امرأة لأخرى وقد تتغير من شهر لآخر بسبب عوامل متعددة مثل التوتر، التغيرات الهرمونية، أو الحالات الصحية. يُنصح دائمًا باستشارة طبيبة مختصة للحصول على تشخيص دقيق ومشورة طبية شخصية.</p>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i class="fas fa-history"></i>
+                    <h3>تتبع بسيط</h3>
+                    <p>احتفظي بسجل بسيط لدورتك بدون تعقيد</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>خصوصية تامة</h3>
+                    <p>بياناتك تبقى على جهازك ولا يتم حفظها على الإنترنت</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>متوافق مع جميع الأجهزة</h3>
+                    <p>يعمل على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">دورتي</div>
+                    <p>أداة بسيطة لتتبع الدورة الشهرية وتقدير مواعيد الدورات القادمة. تم تصميم الموقع ليكون سهل الاستخدام ويحافظ على خصوصيتك.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#" id="footerCalculate">الحاسبة</a></li>
+                        <li><a href="#" onclick="showInfoModal()">كيفية الاستخدام</a></li>
+                        <li><a href="#" onclick="showPrivacyModal()">الخصوصية</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 دورتي. هذه أداة تثقيفية ولا تغني عن استشارة الطبيبة المختصة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Info Modal -->
+    <div id="infoModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background-color: white; width: 90%; max-width: 500px; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="color: var(--dark-color);">معلومات عن دورتي</h2>
+                <button onclick="closeModal()" style="background: none; border: none; font-size: 1.5rem; color: #999; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">كيفية الاستخدام:</h3>
+                <ol style="padding-right: 1.5rem;">
+                    <li>أدخلي تاريخ أول يوم في آخر دورة شهرية</li>
+                    <li>أدخلي متوسط طول دورتك (عدد الأيام بين بداية دورة وبداية التي تليها)</li>
+                    <li>أدخلي مدة الحيض (عدد أيام نزول الدم)</li>
+                    <li>انقري على زر "احسب دورتي"</li>
+                    <li>ستظهر النتائج مع توقعات للدورة القادمة وأيام الخصوبة</li>
+                </ol>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">مصطلحات:</h3>
+                <ul style="padding-right: 1.5rem;">
+                    <li><strong>نافذة الخصوبة:</strong> الأيام التي تكون فيها احتمالية الحمل أعلى</li>
+                    <li><strong>يوم التبويض:</strong> اليوم الذي يتم فيه إطلاق البويضة من المبيض</li>
+                    <li><strong>متوسط طول الدورة:</strong> عدد الأيام من اليوم الأول للدورة إلى اليوم الأول للدورة التالية</li>
+                </ul>
+            </div>
+            
+            <button onclick="closeModal()" class="btn" style="width: 100%;">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM الرئيسية
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetAllBtn = document.getElementById('resetAllBtn');
+        const infoBtn = document.getElementById('infoBtn');
+        const lastPeriodInput = document.getElementById('lastPeriod');
+        const cycleLengthInput = document.getElementById('cycleLength');
+        const periodLengthInput = document.getElementById('periodLength');
+        const pregnancyModeToggle = document.getElementById('pregnancyMode');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const loadingElement = document.getElementById('loading');
+        const nextPeriodDateEl = document.getElementById('nextPeriodDate');
+        const daysUntilPeriodEl = document.getElementById('daysUntilPeriod');
+        const ovulationDateEl = document.getElementById('ovulationDate');
+        const cycleDurationEl = document.getElementById('cycleDuration');
+        const fertilityWindowEl = document.getElementById('fertilityWindow');
+        const nextDaysEl = document.getElementById('nextDays');
+        const saveResultsBtn = document.getElementById('saveResults');
+        const footerCalculateLink = document.getElementById('footerCalculate');
+        const infoModal = document.getElementById('infoModal');
+        
+        // تهيئة تاريخ اليوم
+        const today = new Date();
+        
+        // تهيئة القيم الافتراضية
+        function initializeDefaultValues() {
+            // تعيين تاريخ افتراضي (قبل 15 يومًا من اليوم)
+            const defaultLastPeriod = new Date(today);
+            defaultLastPeriod.setDate(today.getDate() - 15);
+            
+            // تنسيق التاريخ ليكون مناسبًا لحقل الإدخال (YYYY-MM-DD)
+            const formattedDate = defaultLastPeriod.toISOString().split('T')[0];
+            lastPeriodInput.value = formattedDate;
+            
+            // إخفاء نتائج الحساب عند التحميل
+            resultsContainer.classList.remove('show');
+        }
+        
+        // حساب الدورة الشهرية
+        function calculateCycle() {
+            // التحقق من المدخلات
+            if (!lastPeriodInput.value) {
+                alert('الرجاء إدخال تاريخ أول يوم في آخر دورة');
+                return;
+            }
+            
+            const cycleLength = parseInt(cycleLengthInput.value);
+            if (isNaN(cycleLength) || cycleLength < 20 || cycleLength > 45) {
+                alert('طول الدورة يجب أن يكون بين 20 و 45 يومًا');
+                return;
+            }
+            
+            // إظهار مؤشر التحميل
+            loadingElement.classList.add('show');
+            resultsContainer.classList.remove('show');
+            
+            // محاكاة عملية حسابية تستغرق وقتًا قصيرًا
+            setTimeout(() => {
+                performCalculation();
+            }, 800);
+        }
+        
+        // تنفيذ الحسابات
+        function performCalculation() {
+            // الحصول على قيم الإدخال
+            const lastPeriodDate = new Date(lastPeriodInput.value);
+            const cycleLength = parseInt(cycleLengthInput.value);
+            const periodLength = parseInt(periodLengthInput.value);
+            const isPregnancyMode = pregnancyModeToggle.checked;
+            
+            // حساب موعد الدورة القادمة
+            const nextPeriodDate = new Date(lastPeriodDate);
+            nextPeriodDate.setDate(lastPeriodDate.getDate() + cycleLength);
+            
+            // حساب يوم التبويض (عادة قبل الدورة القادمة بـ 14 يوم)
+            const ovulationDate = new Date(nextPeriodDate);
+            ovulationDate.setDate(nextPeriodDate.getDate() - 14);
+            
+            // حساب نافذة الخصوبة (5 أيام قبل التبويض + يوم التبويض)
+            const fertilityStartDate = new Date(ovulationDate);
+            fertilityStartDate.setDate(ovulationDate.getDate() - 5);
+            
+            // حساب الأيام حتى الدورة القادمة
+            const daysUntilPeriod = Math.ceil((nextPeriodDate - today) / (1000 * 60 * 60 * 24));
+            
+            // تحديث واجهة النتائج
+            nextPeriodDateEl.textContent = formatArabicDate(nextPeriodDate);
+            daysUntilPeriodEl.textContent = daysUntilPeriod > 0 ? `بعد ${daysUntilPeriod} يومًا` : 'اليوم أو قد بدأت بالفعل';
+            
+            ovulationDateEl.textContent = formatArabicDate(ovulationDate);
+            cycleDurationEl.textContent = `${cycleLength} يومًا`;
+            fertilityWindowEl.textContent = `${formatArabicDate(fertilityStartDate)} - ${formatArabicDate(ovulationDate)}`;
+            
+            // عرض الأيام القادمة
+            displayNextDays(lastPeriodDate, nextPeriodDate, ovulationDate, fertilityStartDate, cycleLength, isPregnancyMode);
+            
+            // إخفاء مؤشر التحميل وإظهار النتائج
+            loadingElement.classList.remove('show');
+            resultsContainer.classList.add('show');
+            
+            // حفظ الإعدادات محليًا
+            saveSettings();
+            
+            // التمرير إلى النتائج على الأجهزة المحمولة
+            if (window.innerWidth <= 768) {
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // عرض الأيام القادمة
+        function displayNextDays(lastPeriodDate, nextPeriodDate, ovulationDate, fertilityStartDate, cycleLength, isPregnancyMode) {
+            nextDaysEl.innerHTML = '';
+            
+            // عدد الأيام المطلوب عرضها
+            const daysToShow = 14;
+            
+            for (let i = 0; i < daysToShow; i++) {
+                const currentDate = new Date(today);
+                currentDate.setDate(today.getDate() + i);
+                
+                const dayBox = document.createElement('div');
+                dayBox.className = 'day-box';
+                
+                // تحديد حالة اليوم
+                let dayStatus = '';
+                let dayLabel = currentDate.getDate().toString();
+                
+                // التحقق إذا كان اليوم هو اليوم الحالي
+                if (i === 0) {
+                    dayBox.classList.add('today');
+                    dayStatus = 'اليوم';
+                }
+                
+                // التحقق إذا كان اليوم ضمن أيام الدورة الحالية
+                const periodStart = new Date(lastPeriodDate);
+                const periodEnd = new Date(lastPeriodDate);
+                periodEnd.setDate(periodStart.getDate() + periodLength - 1);
+                
+                if (currentDate >= periodStart && currentDate <= periodEnd) {
+                    dayBox.classList.add('period');
+                    dayStatus = 'دورة';
+                }
+                // التحقق إذا كان يوم التبويض
+                else if (currentDate.toDateString() === ovulationDate.toDateString()) {
+                    dayBox.classList.add('ovulation');
+                    dayStatus = 'تبويض';
+                }
+                // التحقق إذا كان ضمن نافذة الخصوبة
+                else if (currentDate >= fertilityStartDate && currentDate <= ovulationDate) {
+                    // حساب مدى قرب اليوم من يوم التبويض
+                    const daysFromOvulation = Math.ceil((ovulationDate - currentDate) / (1000 * 60 * 60 * 24));
+                    
+                    if (daysFromOvulation <= 1) {
+                        dayBox.classList.add('fertile-high');
+                        dayStatus = 'خصوبة عالية';
+                    } else if (daysFromOvulation <= 3) {
+                        dayBox.classList.add('fertile-medium');
+                        dayStatus = 'خصوبة متوسطة';
+                    } else {
+                        dayBox.classList.add('fertile-low');
+                        dayStatus = 'خصوبة منخفضة';
+                    }
+                }
+                
+                // إذا كان الوضع هو تجنب الحمل، نعكس التلوين
+                if (!isPregnancyMode) {
+                    if (dayBox.classList.contains('fertile-high')) {
+                        dayBox.classList.remove('fertile-high');
+                        dayBox.classList.add('fertile-low');
+                        dayStatus = 'أقل خصوبة';
+                    } else if (dayBox.classList.contains('fertile-low')) {
+                        dayBox.classList.remove('fertile-low');
+                        dayBox.classList.add('fertile-high');
+                        dayStatus = 'خصوبة عالية';
+                    }
+                }
+                
+                // إضافة البيانات إلى مربع اليوم
+                dayBox.innerHTML = `
+                    <div style="font-size: 1.1rem; font-weight: 700;">${dayLabel}</div>
+                    <div style="font-size: 0.8rem; margin-top: 5px;">${dayStatus || 'عادي'}</div>
+                `;
+                
+                // إضافة عنوان عند التمرير
+                dayBox.title = `${formatArabicDate(currentDate)}: ${dayStatus || 'يوم عادي'}`;
+                
+                nextDaysEl.appendChild(dayBox);
+            }
+        }
+        
+        // تنسيق التاريخ باللغة العربية
+        function formatArabicDate(date) {
+            const arabicMonths = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+                                  "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+            
+            const day = date.getDate();
+            const month = arabicMonths[date.getMonth()];
+            const year = date.getFullYear();
+            
+            return `${day} ${month} ${year}`;
+        }
+        
+        // حفظ الإعدادات محليًا
+        function saveSettings() {
+            const settings = {
+                lastPeriod: lastPeriodInput.value,
+                cycleLength: cycleLengthInput.value,
+                periodLength: periodLengthInput.value,
+                pregnancyMode: pregnancyModeToggle.checked
+            };
+            
+            localStorage.setItem('myCycleSettings', JSON.stringify(settings));
+        }
+        
+        // تحميل الإعدادات المحفوظة
+        function loadSettings() {
+            const savedSettings = localStorage.getItem('myCycleSettings');
+            
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                
+                lastPeriodInput.value = settings.lastPeriod || '';
+                cycleLengthInput.value = settings.cycleLength || 28;
+                periodLengthInput.value = settings.periodLength || 5;
+                pregnancyModeToggle.checked = settings.pregnancyMode || false;
+                
+                // إذا كانت هناك بيانات كافية، نقوم بالحساب تلقائيًا
+                if (settings.lastPeriod) {
+                    calculateCycle();
+                }
+            }
+        }
+        
+        // عرض نافذة المعلومات
+        function showInfoModal() {
+            infoModal.style.display = 'flex';
+        }
+        
+        // إغلاق النافذة المنبثقة
+        function closeModal() {
+            infoModal.style.display = 'none';
+        }
+        
+        // عرض نافذة الخصوصية
+        function showPrivacyModal() {
+            alert(`سياسة الخصوصية:
+            
+جميع البيانات التي تدخلينها في هذه الحاسبة تبقى على جهازك ولا يتم إرسالها إلى أي خادم خارجي.
+نحن نحترم خصوصيتك ولا نجمع أي بيانات شخصية.
+يمكنك استخدام الموقع بدون إنشاء حساب.
+ننصح بعدم استخدام الأجهزة العامة لإدخال بياناتك الشخصية.
+            
+هذا الموقع يستخدم التخزين المحلي للمتصفح لحفظ إعداداتك مؤقتًا.`);
+        }
+        
+        // حفظ النتائج كصورة (محاكاة)
+        function saveResults() {
+            alert('تم حفظ نتائجك. في النسخة الكاملة يمكنك حفظ النتائج كصورة أو طباعتها.');
+            // في التطبيق الحقيقي، يمكن استخدام مكتبة مثل html2canvas لالتقاط لقطة للنتائج
+        }
+        
+        // إضافة مستمعي الأحداث
+        calculateBtn.addEventListener('click', calculateCycle);
+        
+        resetAllBtn.addEventListener('click', () => {
+            if (confirm('هل تريدين مسح جميع البيانات والإعدادات؟')) {
+                localStorage.removeItem('myCycleSettings');
+                lastPeriodInput.value = '';
+                cycleLengthInput.value = '28';
+                periodLengthInput.value = '5';
+                pregnancyModeToggle.checked = false;
+                resultsContainer.classList.remove('show');
+            }
+        });
+        
+        infoBtn.addEventListener('click', showInfoModal);
+        
+        saveResultsBtn.addEventListener('click', saveResults);
+        
+        footerCalculateLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.calculator-form').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // إغلاق النافذة المنبثقة عند النقر خارجها
+        window.addEventListener('click', (e) => {
+            if (e.target === infoModal) {
+                closeModal();
+            }
+        });
+        
+        // إعادة الحساب عند تغيير أي إعداد
+        lastPeriodInput.addEventListener('change', calculateCycle);
+        cycleLengthInput.addEventListener('change', calculateCycle);
+        periodLengthInput.addEventListener('change', calculateCycle);
+        pregnancyModeToggle.addEventListener('change', calculateCycle);
+        
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeDefaultValues();
+            loadSettings();
+        });
+        
+        // جعل الموقع متجاوبًا مع تغيير حجم النافذة
+        window.addEventListener('resize', () => {
+            // إعادة حساب التخطيط إذا لزم الأمر
+        });
+    </script>
+</body>
+</html>
